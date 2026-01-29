@@ -1,8 +1,11 @@
+import PortfolioSearch from "@/app/components/search/PortfolioSearch";
+import AddStockForm from "./AddStockForm";
+
 const Nav = () => {
   return (
     <>
       {/* Navbar */}
-      <nav className="navbar w-full bg-base-300">
+      <nav className="navbar sticky top-0 z-10 w-full bg-base-200 shadow-base-500">
         <label
           htmlFor="my-drawer-4"
           aria-label="open sidebar"
@@ -25,6 +28,8 @@ const Nav = () => {
           </svg>
         </label>
         <div className="px-4">Investment portfolio dashboard</div>
+        <PortfolioSearch />
+        <AddStockForm />
       </nav>
     </>
   );

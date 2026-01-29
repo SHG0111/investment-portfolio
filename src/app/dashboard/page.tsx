@@ -1,51 +1,68 @@
 "use client";
-import Card from "../components/dashboard/Card";
-import Charts from "../components/dashboard/Charts";
-import StatsCardsSmall from "../components/dashboard/StatsCardsSmall";
+
+import { motion } from "framer-motion";
+
+import PerformanceChart from "@/app/components/dashboard/PerformanceChart";
+
+// import AllocationChart from "@/app/components/dashboard/AllocationChart";
+
+import HoldingsTable from "@/app/components/dashboard/HoldingsTable";
+import PortfolioOverview from "../components/portfolio/PortfolioOverview";
+// import HoldingsGrid from "@/app/components/dashboard/HoldingsGrid";
 
 // dashboard home
-const DahboardHome = () => {
+const Home = () => {
+  const pageVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5 },
+    },
+  };
   return (
     <>
-      <div className="grid grid-cols-5 gap-3 mt-8 pb-8 border-b border-gray-100">
-        <StatsCardsSmall
-          title="Total investment"
-          value="$380M"
-          change={-12}
-          icon="/next.svg"
-        />
-        <StatsCardsSmall
-          title="Total investment"
-          value="$380M"
-          change={12}
-          icon="/next.svg"
-        />
-        <StatsCardsSmall
-          title="Total investment"
-          value="$380M"
-          change={-12}
-          icon="/next.svg"
-        />
-        <StatsCardsSmall
-          title="Total investment"
-          value="$380M"
-          change={-12}
-          icon="/next.svg"
-        />
-        <StatsCardsSmall
-          title="Total investment"
-          value="$380M"
-          change={-12}
-          icon="/next.svg"
-        />
-      </div>
-      <div className="grid grid-cols-2 gap-3 mt-8  ">
-        <Card title="Google" change={-12}>
-          <Charts change={-12} />
-        </Card>
-      </div>
+      <motion.div
+        variants={pageVariants}
+        initial="hidden"
+        animate="visible"
+        className="space-y-12"
+      >
+        {/* <motion.div variants={itemVariants}>
+          <HoldingsGrid />
+        </motion.div> */}
+        <motion.div variants={itemVariants}>
+          <PortfolioOverview />
+        </motion.div>
+
+        <div className="grid grid-cols-3  gap-5">
+          <motion.div variants={itemVariants}>
+            <PerformanceChart />
+          </motion.div>
+          {/* <motion.div variants={itemVariants}>
+            <AllocationChart />
+          </motion.div> */}
+          <motion.div variants={itemVariants} className=" col-span-2 h-full">
+            <div className="h-full">
+              <HoldingsTable />
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
+      {/* } */}
     </>
   );
 };
 
-export default DahboardHome;
+export default Home;

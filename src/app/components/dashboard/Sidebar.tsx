@@ -1,3 +1,4 @@
+import { TrendingUp } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,9 +12,9 @@ const Sidebar = () => {
           className="drawer-overlay"
         ></label>
         <div className="flex min-h-full flex-col items-start bg-base-200 is-drawer-close:w-14 is-drawer-open:w-64">
-          <div className="logo  px-2 flex justify-center items-center h-16 bg-amber-50 w-full">
+          <div className="logo  px-2 flex justify-center items-center h-16 bg-indigo-50 w-full">
             <Link href={`/`}>
-              <Image src="/next.svg" alt="Logo" width={50} height={50} />
+              <TrendingUp size={40} />
             </Link>
           </div>
           {/* Sidebar content here */}
