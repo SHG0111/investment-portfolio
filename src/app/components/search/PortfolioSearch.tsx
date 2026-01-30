@@ -53,7 +53,7 @@ export default function PortfolioSearch({
           }}
           onFocus={() => setIsOpen(true)}
           placeholder="Search your holdings..."
-          className="w-full pl-10 pr-10 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+          className="w-full pl-10 pr-10 py-2   "
         />
         {searchQuery && (
           <button

@@ -134,3 +134,14 @@ button:focus {
 ::selection {
   @apply bg-blue-600 text-white;
 }
+
+/* active navlink class  */
+.active {
+  @apply bg-blue-600 text-white;
+}
+.drawer-content {
+  background: var(--color-slate-50);
+}
+.recharts-tooltip-label {
+  display: none;
+}

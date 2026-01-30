@@ -46,7 +46,7 @@ const Home = () => {
           <PortfolioOverview />
         </motion.div>
 
-        <div className="grid grid-cols-3  gap-5">
+        <div className="grid md:grid-cols-3 grid-col-2  gap-5">
           <motion.div variants={itemVariants}>
             <PerformanceChart />
           </motion.div>

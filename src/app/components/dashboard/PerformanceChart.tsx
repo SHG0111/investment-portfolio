@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
+import { AreaChart, Area, Tooltip, ResponsiveContainer } from "recharts";
 import { motion } from "framer-motion";
 
 const mockData = [
@@ -46,14 +39,19 @@ export default function PerformanceChart() {
               <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <XAxis dataKey="date" stroke="#9ca3af" style={{ fontSize: "12px" }} />
-          <YAxis stroke="#9ca3af" style={{ fontSize: "12px" }} />
+
           <Tooltip
             contentStyle={{
-              backgroundColor: "#1f2937",
-              border: "1px solid #374151",
-              borderRadius: "8px",
-              color: "#fff",
+              backgroundColor: "white",
+              border: "2px solid #3b82f6",
+              borderRadius: "100px",
+              color: "#fff ",
+              display: "flex",
+              alignItems: "center",
+              fontSize: "small",
+              fontWeight: "bold",
+              padding: "10px",
+              boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
             }}
             // TODO: check value
             formatter={(value) => `$${value?.toLocaleString()}`}

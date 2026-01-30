@@ -1,35 +1,27 @@
 import PortfolioSearch from "@/app/components/search/PortfolioSearch";
 import AddStockForm from "./AddStockForm";
+import { Menu } from "lucide-react";
 
 const Nav = () => {
   return (
     <>
       {/* Navbar */}
-      <nav className="navbar sticky top-0 z-10 w-full bg-base-200 shadow-base-500">
-        <label
-          htmlFor="my-drawer-4"
-          aria-label="open sidebar"
-          className="btn btn-square btn-ghost"
-        >
-          {/* Sidebar toggle icon */}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-            strokeWidth="2"
-            fill="none"
-            stroke="currentColor"
-            className="my-1.5 inline-block size-4"
+      <nav className="navbar sticky top-0 z-10 w-full bg-white shadow-base-500">
+        <div className="inline-grid grid-cols-2 gap-4 w-full">
+          <label
+            htmlFor="my-drawer-4"
+            aria-label="open sidebar"
+            className="btn btn-square btn-ghost"
           >
-            <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"></path>
-            <path d="M9 4v16"></path>
-            <path d="M14 10l2 2l-2 2"></path>
-          </svg>
-        </label>
-        <div className="px-4">Investment portfolio dashboard</div>
-        <PortfolioSearch />
-        <AddStockForm />
+            {/* Sidebar toggle icon */}
+            <Menu size={24} />
+          </label>
+          <div className="flex justify-between">
+            <PortfolioSearch />
+
+            <AddStockForm />
+          </div>
+        </div>
       </nav>
     </>
   );

@@ -33,7 +33,7 @@ export default function Home() {
             <div className="card-actions justify-center">
               <Link
                 href="/dashboard"
-                className="font-bold text-xl mt-10 text-blue-950 capitalize animate-bounce underline decoration-2 decoration-blue-600"
+                className="font-bold text-xl mt-10 text-blue-950 capitalize animate-bounce underline decoration-2 decoration-wavy decoration-blue-600"
               >
                 go to Dashboard
               </Link>

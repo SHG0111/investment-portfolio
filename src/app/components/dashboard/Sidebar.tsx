@@ -1,6 +1,10 @@
-import { TrendingUp } from "lucide-react";
+import NavLink from "@/app/helper/NavlinkHelper";
+import {
+  ChartColumnStacked,
+  ChartNoAxesCombined,
+  LayoutDashboard,
+} from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 const Sidebar = () => {
   return (
@@ -11,139 +15,68 @@ const Sidebar = () => {
           aria-label="close sidebar"
           className="drawer-overlay"
         ></label>
-        <div className="flex min-h-full flex-col items-start bg-base-200 is-drawer-close:w-14 is-drawer-open:w-64">
-          <div className="logo  px-2 flex justify-center items-center h-16 bg-indigo-50 w-full">
-            <Link href={`/`}>
-              <TrendingUp size={40} />
-            </Link>
+        <div className="flex min-h-full flex-col items-start bg-blue-950 is-drawer-close:w-17 is-drawer-open:w-48">
+          <div className="logo  px-2 flex justify-center items-center h-16 bg-white w-full">
+            <NavLink href={`/`} activeClass="active">
+              <div className="flex w-auto ">
+                <Image src="/logoIcon.svg" alt="logo" width="30" height="30" />
+                <Image
+                  src="/logoText.svg"
+                  alt="brand name"
+                  width="0"
+                  height="0"
+                  className="is-drawer-close:hidden w-32"
+                />
+              </div>
+            </NavLink>
           </div>
           {/* Sidebar content here */}
-          <ul className="menu w-full grow">
+          <ul className="menu w-full grow mt-3 text-white">
             {/* List item */}
-            <li>
-              <Link href={`/`}>
+            <li className="mb-2 h-14 ">
+              <NavLink href={`/dashboard`} activeClass="active">
                 <button
-                  className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                  className="flex items-center py-2 is-drawer-close:tooltip is-drawer-close:tooltip-right"
                   data-tip="Dashboard"
                 >
                   {/* Dashboard icon */}
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                    strokeWidth="2"
-                    fill="none"
-                    stroke="currentColor"
-                    className="my-1.5 inline-block size-4"
-                  >
-                    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
-                    <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                  </svg>
-                  <span className="is-drawer-close:hidden">Dashboard</span>
+                  <span>
+                    <LayoutDashboard size={24} />
+                  </span>
+                  <span className="is-drawer-close:hidden ml-2">Dashboard</span>
                 </button>
-              </Link>
+              </NavLink>
             </li>
 
             {/* List item */}
-            <li>
-              <button
-                className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
-                data-tip="charts"
-              >
-                {/* charts icon */}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  strokeWidth="2"
-                  fill="none"
-                  stroke="currentColor"
-                  className="my-1.5 inline-block size-4"
+            <li className="mb-2 h-14">
+              <NavLink href={`/charts`} activeClass="active">
+                <button
+                  className="flex items-center py-2  is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                  data-tip="charts"
                 >
-                  <path d="M20 7h-9"></path>
-                  <path d="M14 17H5"></path>
-                  <circle cx="17" cy="17" r="3"></circle>
-                  <circle cx="7" cy="7" r="3"></circle>
-                </svg>
-                <span className="is-drawer-close:hidden">Charts</span>
-              </button>
+                  {/* charts icon */}
+                  <span>
+                    <ChartNoAxesCombined size={24} />
+                  </span>
+                  <span className="is-drawer-close:hidden ml-2">Charts</span>
+                </button>
+              </NavLink>
             </li>
             {/* List item */}
-            <li>
-              <button
-                className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
-                data-tip="statics"
-              >
-                {/* statics icon */}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  strokeWidth="2"
-                  fill="none"
-                  stroke="currentColor"
-                  className="my-1.5 inline-block size-4"
+            <li className="mb-2 h-14">
+              <NavLink href={`/statics`} activeClass="active">
+                <button
+                  className=" flex items-center py-2 is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                  data-tip="statics"
                 >
-                  <path d="M20 7h-9"></path>
-                  <path d="M14 17H5"></path>
-                  <circle cx="17" cy="17" r="3"></circle>
-                  <circle cx="7" cy="7" r="3"></circle>
-                </svg>
-                <span className="is-drawer-close:hidden">statics</span>
-              </button>
-            </li>
-            {/* List item */}
-            <li>
-              <button
-                className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
-                data-tip="reports"
-              >
-                {/* reports icon */}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  strokeWidth="2"
-                  fill="none"
-                  stroke="currentColor"
-                  className="my-1.5 inline-block size-4"
-                >
-                  <path d="M20 7h-9"></path>
-                  <path d="M14 17H5"></path>
-                  <circle cx="17" cy="17" r="3"></circle>
-                  <circle cx="7" cy="7" r="3"></circle>
-                </svg>
-                <span className="is-drawer-close:hidden">reports</span>
-              </button>
-            </li>
-            {/* List item */}
-            <li>
-              <button
-                className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
-                data-tip="charts"
-              >
-                {/* Settings icon */}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  strokeWidth="2"
-                  fill="none"
-                  stroke="currentColor"
-                  className="my-1.5 inline-block size-4"
-                >
-                  <path d="M20 7h-9"></path>
-                  <path d="M14 17H5"></path>
-                  <circle cx="17" cy="17" r="3"></circle>
-                  <circle cx="7" cy="7" r="3"></circle>
-                </svg>
-                <span className="is-drawer-close:hidden">Charts</span>
-              </button>
+                  {/* statics icon */}
+                  <span>
+                    <ChartColumnStacked size={24} />
+                  </span>
+                  <span className="is-drawer-close:hidden ml-2">statics</span>
+                </button>
+              </NavLink>
             </li>
           </ul>
         </div>
